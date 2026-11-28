@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nebula Guard — 2D Uzay Savunma</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="game-shell">
+    <!-- Üst HUD Paneli -->
+    <header class="hud" aria-label="Oyun Bilgileri">
+      <div class="hud-group">
+        <div class="hud-card">
+          <span class="hud-label">SKOR</span>
+          <span id="scoreValue" class="hud-value">0</span>
+        </div>
+        <div class="hud-card">
+          <span class="hud-label">EN YÜKSEK</span>
+          <span id="highScoreValue" class="hud-value accent">0</span>
+        </div>
+        <div class="hud-card">
+          <span class="hud-label">ZORLUK</span>
+          <span id="levelValue" class="hud-value">Lv.1</span>
+        </div>
+      </div>
+
+      <div id="powerUpHud" class="powerup-hud" aria-live="polite">
+        <div class="powerup-header">
+          <span class="powerup-title">KALKAN &amp; HIZ</span>
+          <span id="powerUpTime" class="powerup-time">0.0s</span>
+        </div>
+        <div class="powerup-track">
+          <div id="powerUpFill" class="powerup-fill"></div>
+        </div>
+      </div>
+
+      <div class="hud-group">
+        <div class="hud-card lives-card">
+          <span class="hud-label">CAN</span>
+          <div id="livesDisplay" class="lives-icons" aria-label="Kalan Can"></div>
+        </div>
+        <button id="muteBtn" class="icon-btn" type="button" title="Sesi Aç / Kapat" aria-label="Sesi Aç veya Kapat">
+          <span id="muteIcon">🔊</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Oyun Sahnesi -->
+    <main class="stage-wrapper">
+      <canvas id="gameCanvas" width="800" height="600"></canvas>
+
+      <!-- Başlangıç Ekranı -->
+      <section id="startScreen" class="overlay-screen active" role="dialog" aria-labelledby="gameTitle">
+        <div class="overlay-card">
+          <div class="badge">2D UZAY SAVUNMA</div>
+          <h1 id="gameTitle" class="title-glow">NEBULA GUARD</h1>
+          <p class="subtitle">
+            Gelen düşman filolarını durdur, hayatta kal ve rekoru kır.
+            Her <strong>100 puanda</strong> otomatik <strong>5 saniyelik Kalkan &amp; Hız</strong> aktif olur!
+          </p>
+
+          <div class="controls-grid">
+            <div class="control-item">
+              <div class="keys">
+                <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>
+                <span class="or">veya</span>
+                <kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd>
+              </div>
+              <span>Gemiyi Yönlendir</span>
+            </div>
+            <div class="control-item">
+              <div class="keys">
+                <kbd class="wide">SPACE</kbd>
+              </div>
+              <span>Plazma Lazeri Ateşle</span>
+            </div>
+          </div>
+
+          <div class="record-banner">
+            <span>Kayıtlı En Yüksek Skor:</span>
+            <strong id="startHighScore">0</strong>
+          </div>
+
+          <button id="startBtn" class="primary-btn" type="button">
+            OYUNU BAŞLAT
+          </button>
+          <p class="hint">Başlamak için <kbd>Space</kbd> veya <kbd>Enter</kbd> tuşuna da basabilirsin</p>
+        </div>
+      </section>
+
+      <!-- Game Over Ekranı -->
+      <section id="gameOverScreen" class="overlay-screen" role="dialog" aria-labelledby="gameOverTitle">
+        <div class="overlay-card gameover-card">
+          <div id="newRecordBadge" class="badge record-badge hidden">YENİ REKOR!</div>
+          <h2 id="gameOverTitle" class="gameover-title">OYUN BİTTİ</h2>
+          <p class="subtitle">Savunma hattı düştü. Tekrar kalkışa hazır mısın?</p>
+
+          <div class="stats-grid">
+            <div class="stat-box">
+              <span class="stat-label">SKORUN</span>
+              <strong id="finalScore" class="stat-value">0</strong>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">EN YÜKSEK SKOR</span>
+              <strong id="finalHighScore" class="stat-value accent">0</strong>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">ULAŞILAN SEVİYE</span>
+              <strong id="finalLevel" class="stat-value">Lv.1</strong>
+            </div>
+          </div>
+
+          <button id="restartBtn" class="primary-btn" type="button">
+            TEKRAR OYNA
+          </button>
+          <p class="hint">Hızlı tekrar için <kbd>Enter</kbd> veya <kbd>Space</kbd></p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
